@@ -35,6 +35,32 @@ The analysis uses the relational **Sakila** dataset spanning **16 interconnected
   - `Customer Segment` (`customer`): Grouped customers by lifetime spend into **VIP ($150+)**, **Regular ($100–$149)**, and **Occasional (<$100)**.
 - **Centralized `_Measures` Table:** Consolidated canonical DAX measures (`Total Revenue`, `Total Rentals`, `Total Payments`, `Avg Actual Rental Days`, `Staff Rentals` via `USERELATIONSHIP`, etc.) over a clean star-schema model.
 
+## 📊 5-Page Power BI Dashboard Architecture
+
+1. **Executive Summary:** High-level KPIs (`Total Revenue`, `Total Rentals`, `Avg Payment Amount`, `Avg Actual Rental Days`, `Unreturned Rentals`), monthly revenue line trend (`Date_of_Payment`), and monthly rental volume (`Date_Revenue`).
+2. **Catalog, Genres & Rental Terms:** Genre demand and rental rate comparisons across all 16 categories, MPAA rating inventory breakdown, and allowed rental duration windows (`3–7` days).
+3. **Customer Behavior & Retention:** Spend and rental frequency by `Customer Segment`, active vs. inactive customer distribution, and allowed vs. actual holding duration by genre.
+4. **Revenue & Operations:** Store 1 vs. Store 2 combo comparison, staff transaction throughput and handling duration, and payment tier revenue share.
+5. **Geography & Inventory:** Top countries and cities by revenue and customer count, geographic footprint map/scatter, and store-level stock vs. rental coverage (`958` stocked vs. `42` unstocked films).
+
+---
+
+## 💡 Key Analytical Takeaways
+
+- **Clean Date Separation Eliminates Filter Conflicts:** Separating `Date_of_Payment` and `Date_Revenue` ensures payment revenue trends and rental counts evaluate accurately without cross-filtering distortion.
+- **Core Revenue Drivers:** Revenue totals **$67.41K** across **16,044** transactions, anchored primarily by **Standard ($2.00–$4.99)** and **High ($5.00+)** payment tiers.
+- **Catalog & Pricing Balance:** Popular genres like **Sports**, **Animation**, **Action**, and **Comedy** drive steady rental volume, while **Games**, **Travel**, and **Sci-Fi** command the highest average rental rates (`$3.22–$3.25`).
+- **Inventory Optimization Opportunity:** Out of **1,000** catalog titles, **958** are actively stocked across **4,581** copies, leaving **42 unstocked films** for targeted catalog review.
+
+---
+
+## 🛠️ Tools & Technologies
+
+- **SQL (PostgreSQL / pgAdmin):** Exploratory querying, joins, and aggregations
+- **Microsoft Excel:** Pivot tables, EDA validation, and summary charts
+- **Microsoft Power BI:** Star-schema data modeling, DAX measures, and 5-page interactive reporting
+- **Microsoft PowerPoint & Word:** MECE framing, documentation, and executive presentation
+
 ---
 
 ## 📂 Repository Structure
